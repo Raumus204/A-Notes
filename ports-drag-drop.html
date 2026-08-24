@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A+ Ports Drag & Drop</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; padding: 20px; }
+    h1 { text-align: center; }
+    .container { display: flex; gap: 40px; justify-content: center; margin-top: 20px; }
+    .ports, .answers { background: #fff; padding: 20px; border-radius: 10px; width: 300px; min-height: 400px; box-shadow: 0 0 10px rgba(0,0,0,0.1);}    
+    .item { padding: 10px; background: #e2e2ff; border: 1px solid #999; border-radius: 5px; margin-bottom: 10px; cursor: grab; }
+    .slot { padding: 15px; background: #ffe2e2; border: 2px dashed #d33; border-radius: 5px; margin-bottom: 10px; min-height: 40px; }
+  </style>
+</head>
+<body>
+  <h1>A+ Ports Drag & Drop Practice</h1>
+
+  <div class="container">
+    <div class="ports">
+      <h2>Drag These Ports</h2>
+      <div class="item" draggable="true" id="443">443</div>
+      <div class="item" draggable="true" id="22">22</div>
+      <div class="item" draggable="true" id="3389">3389</div>
+      <div class="item" draggable="true" id="110">110</div>
+      <div class="item" draggable="true" id="20_21">20/21</div>
+      <div class="item" draggable="true" id="143">143</div>
+      <div class="item" draggable="true" id="53">53</div>
+      <div class="item" draggable="true" id="80">80</div>
+      <div class="item" draggable="true" id="25">25</div>
+    </div>
+
+    <div class="answers">
+      <h2>Drop on the Correct Service</h2>
+      <div class="slot" data-answer="3389">RDP</div>
+      <div class="slot" data-answer="25">SMTP</div>
+      <div class="slot" data-answer="443">HTTPS</div>
+      <div class="slot" data-answer="110">POP3</div>
+      <div class="slot" data-answer="53">DNS</div>
+      <div class="slot" data-answer="20_21">FTP</div>
+      <div class="slot" data-answer="22">SSH</div>
+      <div class="slot" data-answer="143">IMAP</div>
+      <div class="slot" data-answer="80">HTTP</div>
+    </div>
+
+  <script>
+    const items = document.querySelectorAll('.item');
+    const slots = document.querySelectorAll('.slot');
+
+    items.forEach(item => {
+      item.addEventListener('dragstart', e => {
+        e.dataTransfer.setData('text/plain', e.target.id);
+      });
+    });
+
+    slots.forEach(slot => {
+      slot.addEventListener('dragover', e => { e.preventDefault(); });
+      slot.addEventListener('drop', e => {
+        e.preventDefault();
+        const id = e.dataTransfer.getData('text/plain');
+        const draggedItem = document.getElementById(id);
+        if (slot.dataset.answer === id) {
+          slot.innerHTML = '';
+          slot.appendChild(draggedItem);
+          slot.style.background = '#d4ffd4';
+          slot.style.borderColor = '#3c3';
+        } else {
+          score = Math.max(0, score - 1);
+          scoreDisplay.textContent = "Score: " + score;
+          alert('Incorrect! -1 point. Try again.');
+        }
+      });
+    });
+      let score = 0;
+    const scoreDisplay = document.createElement('h2');
+    scoreDisplay.textContent = "Score: 0";
+    document.body.insertBefore(scoreDisplay, document.body.children[2]);
+
+    const resetBtn = document.createElement('button');
+    resetBtn.textContent = "Reset";
+    resetBtn.style.padding = "10px 20px";
+    resetBtn.style.margin = "20px auto";
+    resetBtn.style.display = "block";
+    resetBtn.style.fontSize = "16px";
+    document.body.insertBefore(resetBtn, document.body.children[3]);
+
+    items.forEach(item => {
+      item.addEventListener('dragstart', e => {
+        e.dataTransfer.setData('text/plain', e.target.id);
+      });
+    });
+
+    slots.forEach(slot => {
+      slot.addEventListener('dragover', e => { e.preventDefault(); });
+      slot.addEventListener('drop', e => {
+        e.preventDefault();
+        const id = e.dataTransfer.getData('text/plain');
+        const draggedItem = document.getElementById(id);
+
+        if (slot.dataset.answer === id) {
+          if (!slot.hasChildNodes() || slot.children[0].classList.contains('item')) {
+            slot.innerHTML = '';
+            slot.appendChild(draggedItem);
+            slot.style.background = '#d4ffd4';
+            slot.style.borderColor = '#3c3';
+            score++;
+            scoreDisplay.textContent = "Score: " + score;
+          }
+        } else {
+          alert('Incorrect match! Try again.');
+        }
+      });
+    });
+
+    resetBtn.addEventListener('click', () => {
+      score = 0;
+      scoreDisplay.textContent = "Score: 0";
+
+      const portContainer = document.querySelector('.ports');
+      const answerContainer = document.querySelector('.answers');
+
+      // Shuffle function
+      const shuffle = (arr) => arr.sort(() => Math.random() - 0.5);
+
+      // Shuffle port items
+      const portItems = Array.from(items);
+      shuffle(portItems).forEach(item => portContainer.appendChild(item));
+
+      // Shuffle answer slots
+      const slotArray = Array.from(slots);
+      shuffle(slotArray).forEach(slot => answerContainer.appendChild(slot));
+
+      // Reset slot visuals
+      slots.forEach(slot => {
+        slot.style.background = '#ffe2e2';
+        slot.style.borderColor = '#d33';
+      });
+    })();
+  </script>
+</body>
+</html>

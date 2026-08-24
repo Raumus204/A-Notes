@@ -1,0 +1,100 @@
+Apipa Adress - check if the local switch is probably connected or check the DHCP server pool status.
+If someone else interupts a more priority issue. Apologize for the inconvinience. Ask for an  temporary instructional workaround(whiteboard instead of smartboard). Notify main office/team.
+
+Computer -
+    Trouble Shooting Steps to cant connect - 
+    Determine whether they're using Ethernet or Wi-Fi.
+    Check the physical connection/Wi-Fi connection.
+    Check the Windows network status.
+    Check the IP address with ipconfig.
+    Ping the default gateway.
+    Ping 8.8.8.8.
+    Test DNS by pinging something like google.com.
+    Compare the affected computer to a working computer.
+    Check for DHCP/IP issues.
+    Only then start looking at things like GPO or firewall.
+
+    APIPA - 
+        ipconfig /all - IPv4 address, Default gateway, DHCP Server, DNS servers, Subnet mask
+        Check physical connection / compare with another computer.
+        ipconfig /release, ipconfig /renew
+        Then check issues with DHCP
+            Switch Port
+            VLAN configuration
+            network connection to DHCP
+
+
+    Slow - 
+        Task Manager - CPU, RAM, Disk, Processes
+        Reboot
+        Check Storage
+            drive full?
+            disk at 100%?
+        Check Windows Update
+        Check for obvious software problems
+            Startup programs
+            Browser extentions
+            Recently installed software
+        Hardware health
+            overheating
+            fan running constantly
+            have enough RAM
+        run malware/security scans
+        Verify Performance
+        Document
+
+    Connection loop - failure with the RADIUS server or an expired security certificate.
+
+Computer USB port Security - 
+    AppLocker
+    Software Restriction Policies (SRP) via Group Policy Objects (GPOs)
+
+
+Printer - 
+    Trouble Shooting Steps to cant print -
+        Is the printer powered on?
+        Is there paper/toner?
+        Is there a paper jam or error message?
+        Does the printer show that it's connected to the network?
+        Can another computer print to it?
+        Is the teacher's computer sending the job to the correct printer?
+        Is there a stuck job in the Windows print queue?
+        Can you print a Windows test page?
+        If it's a network printer, can you reach its IP address?
+        If necessary, restart the Print Spooler service or clear the stuck queue.
+
+
+    If a printer can connect to an admin VLAN but not a Teacher VLAN, it needs to be configured on a layer 3 switch or router that manages Inter-VLAN routing. a routing rule or an Access Control List (ACL) on the gateway switch is likely blocking
+
+
+User Cant Login - 
+    Make sure they're entering the correct username/domain.
+    Check whether Caps Lock is on.
+    Determine whether the problem occurs on just that computer or on other computers.
+    Check whether the account is locked out.
+    Check whether the password has expired.
+    Check whether the account is disabled.
+    Check whether there's a domain/network connectivity issue.
+    Following authentication policys then reset the password in AD giving a temporary password and having user change password on login.
+
+DNS Issues - 
+    Check if single or multiple computers
+    ipconfig /all - check which DNS server the computer is configured to use.
+    nslookup google.com - can computer reach its configured DNS server and get a response?
+    ipconfig /flushdns - test again after refreshing DNS
+    ipconfig /release
+    ipconfig /renew - verify ande reset IP/DNS assignmnets
+    check for hardcoded/static DNS settings
+    Disable secuirty software and VPNs
+    Check the local Hosts File - C:\Windows\System32\drivers\etc\hosts - Mac location: /private/etc/hosts
+
+All Browsers fail but IP address, subnet mask, defaault gateway, and DNS server is correct
+    -Investigate HTTPS / proxy / VPN / firewall / endpoint security / GPO
+
+Firewall Issues - 
+    Windows/MAC -
+        curl -v https://google.com:443
+            Key error codes to look for - curl: (28) or curl: (7)
+    bash - 
+        nc -zv google.com 443
+        
